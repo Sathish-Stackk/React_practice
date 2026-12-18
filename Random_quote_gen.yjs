@@ -1,0 +1,47 @@
+
+import { useState } from "react";
+
+const quotes = [
+  { text: "Great things take time.", author: "Unknown" },
+  { text: "Dream big. Start small.", author: "Unknown" },
+  { text: "Consistency creates success.", author: "Unknown" },
+  { text: "Every expert was once a beginner.", author: "Unknown" },
+  { text: "Code is like humor. When you have to explain it, it's bad.", author: "Cory House" }
+];
+
+function QuoteGenerator() {
+  const [quote, setQuote] = useState(quotes[0]);
+
+  const generateQuote = () => {
+    let next;
+
+    do {
+      next = quotes[Math.floor(Math.random() * quotes.length)];
+    } while (next === quote);
+
+    setQuote(next);
+  };
+
+  const copyQuote = () => {
+    navigator.clipboard.writeText(
+      `"${quote.text}" - ${quote.author}`
+    );
+  };
+
+  return (
+    <div>
+      <h2>Daily Inspiration</h2>
+
+      <blockquote>
+        "{quote.text}"
+      </blockquote>
+
+      <p>— {quote.author}</p>
+
+      <button onClick={generateQuote}>New Quote</button>
+      <button onClick={copyQuote}>Copy Quote</button>
+    </div>
+  );
+}
+
+export default QuoteGenerator;
